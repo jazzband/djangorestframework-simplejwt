@@ -15,12 +15,10 @@ clean-pyc:
 
 .PHONY: lint
 lint:
-	tox -e lint
+	pre-commit run --all-files
 
 .PHONY: lint-roll
-lint-roll:
-	isort rest_framework_simplejwt tests
-	$(MAKE) lint
+lint-roll: lint
 
 .PHONY: tests
 test:
