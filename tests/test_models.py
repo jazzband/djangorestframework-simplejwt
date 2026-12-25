@@ -81,6 +81,18 @@ class TestTokenUser(TestCase):
 
         self.assertFalse(user1 == user2)
 
+    def test_ne_not_implemented(self):
+        import warnings
+
+        user1 = TokenUser({api_settings.USER_ID_CLAIM: "1"})
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", DeprecationWarning)
+            self.assertTrue(user1 != "user2")
+            none_value = None
+            self.assertTrue(user1 != none_value)
+            self.assertIs(user1.__ne__("user2"), NotImplemented)
+
     def test_hash(self):
         self.assertEqual(hash(self.user), hash(self.user.id))
 
